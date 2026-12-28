@@ -848,9 +848,7 @@ public:
     {
         // -- Splash / menu  -  delegate to UIMenu ---------------------------
         if (fMenu.isSplashOpen() || fMenu.isOpen()) {
-            fMenu.onKey(ev.key, ev.press,
-                        kKeyUp, kKeyDown, kKeyLeft, kKeyRight,
-                        kKeyPageUp, kKeyPageDown);
+            fMenu.onKey(ev.key, ev.press);
             if (fMenu.takeNeedsFullRedraw()) {
                 requestRedraw(RedrawLevel::Full);
                 repaint();

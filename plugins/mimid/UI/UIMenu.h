@@ -236,9 +236,7 @@ public:
         return true;
     }
 
-    bool onKey(int key, bool press,
-               int kKeyUp, int kKeyDown, int kKeyLeft, int kKeyRight,
-               int kKeyPageUp, int kKeyPageDown)
+    bool onKey(int key, bool press)
     {
         if (fSplashOpen) {
             if (press) closeSplash();
