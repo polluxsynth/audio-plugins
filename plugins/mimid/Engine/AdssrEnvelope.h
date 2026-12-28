@@ -244,7 +244,7 @@ public:
 			// the ADSR sustain phase, hence the decay curve can
 			// actually go upwards, which we handle using the
 			// dir (1 or -1) variable.
-			if ((Value - sustain) * dir < 0) {
+			if ((Value - sustain) * dir <= 0) {
 				Value = sustain;
 				state = post_dec_state;
 			}
