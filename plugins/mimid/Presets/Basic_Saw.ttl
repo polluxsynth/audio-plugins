@@ -67,7 +67,7 @@
 		pset:value 0.0
 	] , [
 		lv2:symbol "filterspread" ;
-		pset:value 3.04999995
+		pset:value 0.0
 	] , [
 		lv2:symbol "filtersustain" ;
 		pset:value 5.0
@@ -100,7 +100,7 @@
 		pset:value 0.0
 	] , [
 		lv2:symbol "levelspread" ;
-		pset:value 1.25
+		pset:value 0.0
 	] , [
 		lv2:symbol "lfo1amount" ;
 		pset:value 0.0
@@ -235,7 +235,7 @@
 		pset:value 1.0
 	] , [
 		lv2:symbol "panspread" ;
-		pset:value 2.16000009
+		pset:value 0.0
 	] , [
 		lv2:symbol "portamento" ;
 		pset:value 0.0

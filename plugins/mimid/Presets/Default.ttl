@@ -100,7 +100,7 @@
 		pset:value 0.0
 	] , [
 		lv2:symbol "levelspread" ;
-		pset:value 3.0
+		pset:value 0.0
 	] , [
 		lv2:symbol "lfo1amount" ;
 		pset:value 0.0
@@ -229,13 +229,13 @@
 		pset:value 0.0
 	] , [
 		lv2:symbol "oscspread" ;
-		pset:value 2.0
+		pset:value 0.0
 	] , [
 		lv2:symbol "oversample" ;
 		pset:value 1.0
 	] , [
 		lv2:symbol "panspread" ;
-		pset:value 1.0
+		pset:value 0.0
 	] , [
 		lv2:symbol "portamento" ;
 		pset:value 0.0
