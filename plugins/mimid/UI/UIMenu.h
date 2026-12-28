@@ -277,9 +277,12 @@ public:
                 adjustNumeric(fArmed, key == kKeyRight ? 1.0f : -1.0f);
             return true;
         }
-        if (key == kKeyPageUp || key == kKeyPageDown) {
+        if (key == kKeyPageUp || key == kKeyPageDown ||
+            key == '+' || key == '-' || key == 'j' || key == 'k') {
             if (fArmed >= 0 && kMenuItems[fArmed].type == MIT_NUMERIC)
-                adjustNumeric(fArmed, key == kKeyPageUp ? 1.0f : -1.0f);
+                adjustNumeric(fArmed,
+                              key == kKeyPageUp || key == '+' || key == 'k' ?
+                                1.0f : -1.0f);
             return true;
         }
         if (key == '\n' || key == '\r' || key == ' ') {
