@@ -683,6 +683,7 @@ public:
 			cutoffd.fillZeroes();
 			bmodd.fillZeroes();
 			resd.fillZeroes();
+			oschpfst = hpfst = 0.0f;
 			ResetEnvelopes();
 		}
 		shouldProcess = true;
