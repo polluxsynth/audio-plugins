@@ -174,7 +174,7 @@ private:
 	Pannings<S> &pannings;
 	int totalvc;
 	float velsave[128]; // one per note number
-	float atsave[128]; // poly aftertouch
+	float atsave[128] = {}; // poly aftertouch
 	bool usingPolyAfterTouch;
 	Voice *lastAllocatedVoice;
 
