@@ -27,6 +27,37 @@
 #include "Voice.h"
 #include <math.h>
 
+// Table for seeding the filter when used at (near) full resonance as
+// oscillator, in order to bring the filter to resonance reasonably
+// quickly. The table is used to avoid the same phase angle each time;
+// in essence, we compute the (ladder) filter startup state for a number
+// of predefined phase angles, and choose from them when priming the
+// filter state in resetState().
+// Due to the fact that we zero the delay line for the filter resonance,
+// pick certain phase angles which are the least susceptible to zero
+// resonance at startup: 45° to 90° and 225° to 270° (i.e. offset 180°).
+struct OscSeedTable
+{
+	static const int N = 16;
+	float s[N][4];
+	OscSeedTable()
+	{
+		const float quarterPi = M_PI * 0.25f;
+		for (int i = 0; i < N / 2; i++) {
+			// 45..90 degrees inclusive
+			float phi = quarterPi * (1.0f + i / (float)(N / 2 - 1));
+			float co = cosf(phi), si = sinf(phi);
+			s[i][0] = 2.0f * (co + si);
+			s[i][1] = 2.0f * si;
+			s[i][2] = si - co;
+			s[i][3] = -co;
+			// opposite angle (+180°): same values, sign flipped
+			for (int k = 0; k < 4; k++)
+				s[i + N / 2][k] = -s[i][k];
+		}
+	}
+};
+
 class Filter
 {
 private:
@@ -55,9 +86,27 @@ public:
 		unused1 = 1;
 		unused2 = 1;
 	}
-        void resetState()
+	// Reset filter state to sane value, depending on resonance: for
+	// low resonance values, clear the state to 0, for high resonance
+	// values with self resonance, prime state so that the sine wave
+	// can get underway quickly.
+	// r is the resonance value (0..1), and rnd is a random number 0..1
+	// randomizing the starting phase
+	inline void resetState(float r, float rnd)
 	{
-		s1 = s2 = s3 = s4 = 0.0f;
+		static const OscSeedTable table; // shared by all voices
+		float excess = 4.2f * r - 4.0f;
+		float a = excess > 0.0f ? 1.9f * sqrtf(excess / 0.2f) : 0.0f;
+		// mask wraps the rare rnd == 1.0 back to entry 0
+		int idx = (int)(rnd * OscSeedTable::N) & (OscSeedTable::N - 1);
+		const float *t = table.s[idx & (OscSeedTable::N - 1)];
+
+		// Prime the ladder filter state from the table
+		// TODO: Are these values reasonable for the SVF too?
+		s1 = a * t[0];
+		s2 = a * t[1];
+		s3 = a * t[2];
+		s4 = a * t[3];
 	}
 	void setResponse(float m)
 	{

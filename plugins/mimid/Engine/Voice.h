@@ -683,7 +683,7 @@ public:
 			cutoffd.fillZeroes();
 			bmodd.fillZeroes();
 			resd.fillZeroes();
-			flt.resetState();
+			flt.resetState(res, ng.nextFloat());
 			oschpfst = hpfst = 0.0f;
 			ResetEnvelopes();
 		}
