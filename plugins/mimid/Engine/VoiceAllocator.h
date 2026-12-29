@@ -259,6 +259,7 @@ public:
 		atsave[noteNo] = afterTouchValue;
 		usingPolyAfterTouch = true;
 	}
+private:
 	void setVoiceAfterTouch(Voice *voice, int noteNo)
 	{
 		if (usingPolyAfterTouch)
@@ -270,7 +271,6 @@ public:
 		// It's only poly aftertouch that we need restore to the value
 		// last noted for the note in question.
 	}
-private:
 	// Handle note on in mono mode:
 	// Go through onpri, and gate on all notes, including potential
 	// buddies, buddifying as we go through.
