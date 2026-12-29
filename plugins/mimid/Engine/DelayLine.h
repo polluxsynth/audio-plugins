@@ -56,7 +56,7 @@ public:
 	}
 	virtual void setLength(unsigned int newlength)
 	{
-		if (newlength >= DM)
+		if (newlength > DM)
 			return;
 		length = newlength;
 		mask = newlength - 1;
