@@ -175,6 +175,8 @@ private:
 	int totalvc;
 	float velsave[128]; // one per note number
 	float atsave[128] = {}; // poly aftertouch
+	float chatsave = 0; // channel aftertouch
+	float atscale = 1; // saved aftertouch scale
 	bool usingPolyAfterTouch;
 	Voice *lastAllocatedVoice;
 
@@ -216,6 +218,8 @@ public:
 		// found (and non playing) voices onto offpri.
 		for (int i = totalvc; i < voiceCount; i++) {
 			offpri.push(&voices[i]);
+			if (!usingPolyAfterTouch)
+				voices[i].afterTouchSmoother.setSteep(powf(chatsave, atscale));
 		}
 		// If we are decreasing the voice count, extract
 		// superfluous voices from onpri if they are playing,
@@ -251,7 +255,7 @@ public:
 	}
 	void setAfterTouch(float ATvalue)
 	{
-		(void) ATvalue;
+		chatsave = ATvalue;
 		usingPolyAfterTouch = false;
 	}
 	void setAfterTouch(int noteNo, float afterTouchValue)
@@ -259,13 +263,24 @@ public:
 		atsave[noteNo] = afterTouchValue;
 		usingPolyAfterTouch = true;
 	}
+	void updateAfterTouch(float newAtscale)
+	{
+		atscale = newAtscale;
+		// Note: We only loop over the actual voices used. This means
+		// that for channel aftertouch, the aftertouch value for the
+		// unused voices are not updated, which would come into play
+		// if the voice count were changed without the aftertouch
+		// value changing.
+		for (int i = 0; i < totalvc; i++)
+			voices[i].afterTouchSmoother.setSteep(powf(usingPolyAfterTouch ? atsave[voices[i].midiIndx] : chatsave, atscale));
+	}
 private:
 	void setVoiceAfterTouch(Voice *voice, int noteNo)
 	{
 		if (usingPolyAfterTouch)
 			// TODO: Bypass smoother here? This isn't a continuous
 			// update, this is a newly allocated voice.
-			voice->afterTouchSmoother.setSteep(atsave[noteNo]);
+			voice->afterTouchSmoother.setSteep(powf(atsave[noteNo], atscale));
 		// Else we don't need to set anything as channel aftertouch
 		// is set directly in voices when message arrives.
 		// It's only poly aftertouch that we need restore to the value

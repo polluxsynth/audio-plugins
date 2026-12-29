@@ -236,6 +236,7 @@ public:
 	{
 		scale = 1 - 0.2f * scale; // 0..10 -> 1..0..-1
 		atscale = powf(8.0f, scale); // => 8 .. 1 .. 1/8
+		synth.voiceAlloc.updateAfterTouch(atscale);
 	}
 	void procModWheel(float val)
 	{
@@ -247,15 +248,15 @@ public:
 	}
 	void procAfterTouch(float val)
 	{
-		val = powf(val, atscale);
 		synth.voiceAlloc.setAfterTouch(val);
+		val = powf(val, atscale);
 		for (int i = 0; i < synth.MAX_VOICES; i++)
 			synth.voices[i].afterTouchSmoother.setSteep(val);
 	}
 	void procAfterTouch(int note, float val)
 	{
-		val = powf(val, atscale);
 		synth.voiceAlloc.setAfterTouch(note, val);
+		val = powf(val, atscale);
 		for (int i = 0; i < synth.MAX_VOICES; i++) {
 			if (note == synth.voices[i].midiIndx)
 				// TODO: Should we only do this for voices
