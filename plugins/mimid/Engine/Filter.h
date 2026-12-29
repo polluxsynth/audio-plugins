@@ -55,10 +55,6 @@ public:
 		unused1 = 1;
 		unused2 = 1;
 	}
-        void resetState()
-	{
-		s1 = s2 = s3 = s4 = 0.0f;
-	}
 	void setResponse(float m)
 	{
 		// m = 0..3 (4 pole down to 1 pole)
