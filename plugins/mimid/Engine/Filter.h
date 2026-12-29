@@ -153,7 +153,7 @@ public:
 		// the filter oscillation, and also limits the amount of
 		// resonance that can be achieved. The amplitude scales
 		// linearly with the inverse of the square of the constant,
-		// e.g. to tripple the oscillation amplitude, divide the
+		// e.g. to triple the oscillation amplitude, divide the
 		// constant by 3**2. 0.001010 gives an oscillation amplitude
 		// of approximately the same level as the ordinary signal
 		// through the filter (amplitude 3 for a single oscillator).
