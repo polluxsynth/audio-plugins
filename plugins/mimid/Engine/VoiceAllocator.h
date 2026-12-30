@@ -162,6 +162,50 @@ public:
 				return;
 			}
 	}
+	int find_highest()
+	{
+		int highest = -1;
+
+		for (int i = 0; i < this->tos; i++)
+			if (this->array[i] > highest)
+				highest = this->array[i];
+		return highest;
+	}
+	int extract_highest()
+	{
+		int highest = -1, highest_pos = -1;
+
+		for (int i = 0; i < this->tos; i++)
+			if (this->array[i] > highest) {
+				highest = this->array[i];
+				highest_pos = i;
+			}
+		if (highest_pos >= 0)
+			this->_remove(highest_pos);
+		return highest;
+	}
+	int find_lowest()
+	{
+		int lowest = 128;
+
+		for (int i = 0; i < this->tos; i++)
+			if (this->array[i] < lowest)
+				lowest = this->array[i];
+		return lowest == 128 ? -1 : lowest;
+	}
+	int extract_lowest()
+	{
+		int lowest = 128, lowest_pos = -1;
+
+		for (int i = 0; i < this->tos; i++)
+			if (this->array[i] < lowest) {
+				lowest = this->array[i];
+				lowest_pos = i;
+			}
+		if (lowest_pos >= 0)
+			this->_remove(lowest_pos);
+		return lowest == 128 ? - 1 : lowest;
+	}
 };
 
 template <int S> class VoiceAllocator
@@ -189,6 +233,8 @@ public:
 	bool mem;
 	bool rob_oldest;
 	bool rob_next_to_lowest;
+	bool mono_highest;
+	bool mono_lowest;
 	bool strgNoteOn;
 	bool strgNoteOff;
 	bool restore;
@@ -357,7 +403,10 @@ private:
 	void uniSetNoteOn(int noteNo, float velocity)
 	{
 		if (uniPlaying) {
-			if (rob_oldest || rob_next_to_lowest) {
+			if (rob_oldest ||
+			    (rob_next_to_lowest && !mono_highest && !mono_lowest) ||
+			    (mono_highest && noteNo > uniNote) ||
+			    (mono_lowest && noteNo < uniNote)) {
 				// Push robbed note onto restore stack
 				restore_stack.push(uniNote);
 			} else {
@@ -375,10 +424,15 @@ private:
 	{
 		if (uniPlaying && noteNo == uniNote) {
 			// If restore mode is enabled, and we have notes
-			// stacked up, pop the latest one played, and
-			// play it.
+			// stacked up, pop the highest/lowest/latest one
+			// played, and play it.
 			if (restore && restore_stack.size() > 0) {
-				noteNo = restore_stack._pop();
+				if (mono_highest)
+					noteNo = restore_stack.extract_highest();
+				else if (mono_lowest)
+					noteNo = restore_stack.extract_lowest();
+				else
+					noteNo = restore_stack._pop();
 				uniNoteOn(noteNo, velsave[noteNo], !strgNoteOff, true);
 				uniNote = noteNo;
 			} else {

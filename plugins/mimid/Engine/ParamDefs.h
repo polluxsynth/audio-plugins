@@ -76,7 +76,7 @@
 	PARAMPOINTS(SP_ASGNMODE, 0, "Poly", "Mono", "AutoP", "PolyD")
 	PARAMPOINTS(SP_CYCRSZ, 0, " Cyc ", " RSZ ")
 	PARAMPOINTS(SP_ASGNMEM, 0, " Off ", " Mem ")
-	PARAMPOINTS(SP_ASGNROB, 0, " Off ", "Rob O", "Rob NL")
+	PARAMPOINTS(SP_ASGNROB, 0, " Old ", "Rob O", "Rob NL", "Mono L", "Mono H")
 	PARAMPOINTS(SP_ASGNRES, 0, " Off ", " Res ")
 	PARAMPOINTS(SP_ASGNMTRG, 0, " All ", "Note On", " None ")
 	PARAMPOINTS(SP_ENVRST, 0, "FreeRun", "KeyReset")
@@ -117,9 +117,10 @@
 	PARAM(ASGN_RSZ, PG_KEYASGN, SP_CYCRSZ, "Assign Order", "keyassignrsz", SP_MIN, SP_MAX, 0, setKeyAsgnRsz)
         // Prefer assign to voice previously with same note
 	PARAM(ASGN_MEM, PG_KEYASGN, SP_ASGNMEM, "Assign Memory", "keyassignmem", SP_MIN, SP_MAX, 1, setKeyAsgnMem)
-        // Rob a playing voice if no unplaying available
-        // two modes: oldest (O) and next-to-lowest (NL)
-	PARAM(ASGN_ROB, PG_KEYASGN, SP_ASGNROB, "Voice Rob", "keyassignrob", SP_MIN, SP_MAX, 2, setKeyAsgnRob)
+	// Priority when no unplaying available
+        // four modes: oldest (O) and next-to-lowest (NL) (for poly; for
+	// mono, these function as 'latest'), lowest and highest for mono
+	PARAM(ASGN_ROB, PG_KEYASGN, SP_ASGNROB, "Priority", "keyassignrob", SP_MIN, SP_MAX, 2, setKeyAsgnRob)
         // Restore mode: Store notes until voice available
 	PARAM(ASGN_RES, PG_KEYASGN, SP_ASGNRES, "Voice Restore", "keyassignres", SP_MIN, SP_MAX, 0, setKeyAsgnRes)
 

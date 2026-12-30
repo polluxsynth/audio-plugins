@@ -161,7 +161,9 @@ public:
 	{
 		int intval = roundToInt(val);
 		synth.voiceAlloc.rob_oldest = intval == 1;
-		synth.voiceAlloc.rob_next_to_lowest = intval == 2;
+		synth.voiceAlloc.rob_next_to_lowest = intval >= 2;
+		synth.voiceAlloc.mono_lowest = intval == 3;
+		synth.voiceAlloc.mono_highest = intval == 4;
 	}
 	void setKeyAsgnRes(float val)
 	{
