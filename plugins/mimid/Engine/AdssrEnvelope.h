@@ -130,11 +130,11 @@ public:
 	void setSpread(float spread)
 	{
 		uf = spread;
-		setAttack(ua);
-		setHold(uh);
-		setDecay(ud);
-		setSustainTime(us);
-		setRelease(ur);
+		setAttack();
+		setHold();
+		setDecay();
+		setSustainTime();
+		setRelease();
 	}
 	void setAdsr(bool adsr)
 	{
@@ -147,27 +147,38 @@ public:
 	{
 		linear = lin;
 	}
+	inline void setAttack()
+	{
+		attack = ua * uf;
+		calc_coef_atk(attack);
+	}
 	inline void setAttack(float atk)
 	{
 		ua = atk;
-		attack = atk * uf;
-		calc_coef_atk(attack);
+		setAttack();
+	}
+	inline void setHold()
+	{
+		hold = uh * uf;
+		calc_coef_hld(hold);
 	}
 	inline void setHold(float hld)
 	{
 		uh = hld;
-		hold = hld * uf;
-		calc_coef_hld(hold);
+		setHold();
+	}
+	inline void setDecay()
+	{
+		decay = ud * uf;
+		calc_coef_dec(decay);
 	}
 	inline void setDecay(float dec)
 	{
 		ud = dec;
-		decay = dec * uf;
-		calc_coef_dec(decay);
+		setDecay();
 	}
-	inline void setSustain(float sus)
+	inline void setSustain()
 	{
-		sustain = sus;
 		calc_sustain_asymptote();
 		calc_coef_dec(decay);
 		if (state == DEC || state == SUS) {
@@ -183,17 +194,30 @@ public:
 			}
 		}
 	}
+	inline void setSustain(float sus)
+	{
+		sustain = sus;
+		setSustain();
+	}
+	inline void setSustainTime()
+	{
+		sustainTime = us * uf;
+		calc_coef_sust(sustainTime);
+	}
 	inline void setSustainTime(float sust)
 	{
 		us = sust;
-		sustainTime = sust * uf;
-		calc_coef_sust(sustainTime);
+		setSustainTime();
+	}
+	inline void setRelease()
+	{
+		release = ur * uf;
+		calc_coef_rel(release);
 	}
 	inline void setRelease(float rel)
 	{
 		ur = rel;
-		release = rel * uf;
-		calc_coef_rel(release);
+		setRelease();
 	}
 	void triggerAttack()
 	{
