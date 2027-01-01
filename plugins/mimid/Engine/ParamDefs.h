@@ -64,6 +64,7 @@
 	PARAMGROUP(PG_LENV, "Loudness Env", "g602_loudn_env")
 	PARAMGROUP(PG_REL, "Env Release", "g603_release")
 	PARAMGROUP(PG_CSENS, "Controller Sens.", "g202_controller_sens")
+	PARAMGROUP(PG_KEYSCALE, "Keyboard Scaling", "g203_key_scale")
 	PARAMGROUP(PG_SPREAD, "Spread", "g701_spread")
 	PARAMGROUP(PG_DSP, "DSP Control", "g703_dsp")
 	PARAMGROUP(PG_MISC, "Debugging", "g704_misc")
@@ -238,6 +239,10 @@
 	PARAM(AT_SCALE, PG_CSENS, SP_NONE, "AfterTouch Scale", "aftertouchscale", 0, 10, 5, setAfterTouchScale)
 	PARAM(VFLTENV, PG_CSENS, SP_NONE, "FilterEnv Velocity", "vfltfactor", 0, 10, 0, setFltVelocityAmount)
 	PARAM(VAMPENV, PG_CSENS, SP_NONE, "Amp Velocity", "vampfactor", 0, 10, 0, setAmpVelocityAmount)
+
+	// Keyboard scaling of envelopes
+	PARAM(LENV_KSCALE, PG_KEYSCALE, SP_NONE, "LoudnEnv Scaling", "lenvkscale", -2, 2, 0, setLoudnessEnvelopeTimeScale)
+	PARAM(FENV_KSCALE, PG_KEYSCALE, SP_NONE, "FilterEnv Scaling", "fenvkscale", -2, 2, 0, setFilterEnvelopeTimeScale)
 
 	// Spread control
 	// #1 (freqs and levels)

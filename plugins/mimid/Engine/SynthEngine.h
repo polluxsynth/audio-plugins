@@ -347,6 +347,7 @@ public:
 		// Add 2 before rounding to avoid problems around zero
 		octaveTune = (roundToInt(param + 2.0f) - 2) * 12;
 		setTuneAndOctave();
+		ForEachVoice(octaveTune = octaveTune);
 	}
 	void setUnisonDetune(float param)
 	{
@@ -669,6 +670,10 @@ public:
 	{
 		ForEachVoice(env.setSustain(param * 0.1f));
 	}
+	void setLoudnessEnvelopeTimeScale(float param)
+	{
+		ForEachVoice(lenvtscale = param);
+	}
 	void setFilterEnvelopeAttack(float param)
 	{
 		ForEachVoice(fenv.setAttack(timesc(param, 1, 12500)));
@@ -694,6 +699,10 @@ public:
 	void setFilterEnvelopeSustain(float param)
 	{
 		ForEachVoice(fenv.setSustain(param * 0.1f));
+	}
+	void setFilterEnvelopeTimeScale(float param)
+	{
+		ForEachVoice(fenvtscale = param);
 	}
 	void setEnvelopeSpread(float param)
 	{

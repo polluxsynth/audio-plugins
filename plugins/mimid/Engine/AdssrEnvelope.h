@@ -33,6 +33,7 @@ private:
 	float sustain_asymptote;
 	bool adsrMode;
 	bool linear;
+	float coef_mult; // coefficient multiplication factor for time scaling
 	float ua, uh, ud, us, ur; // saved parameter values (not for sustain)
 	float coef_atk, coef_dec, coef_sust, coef_rel;
 	float coef_atk_lin, coef_hld_lin, coef_dec_lin, coef_sust_lin, coef_rel_lin;
@@ -54,7 +55,7 @@ private:
 
 	inline void calc_coef_atk(float timeparam)
 	{
-		coef_atk = calc_coef(timeparam);
+		coef_atk = calc_coef(timeparam) * coef_mult;
 		coef_atk_lin = coef_atk * 0.7f;
 	}
 	inline void calc_coef_hld(float timeparam)
@@ -63,11 +64,11 @@ private:
 		// progression, we don't distinguish between linear and
 		// exponential and do the simplest thing: handle the hold
 		// phase using a linear calculation.
-		coef_hld_lin = calc_coef(timeparam);
+		coef_hld_lin = calc_coef(timeparam) * coef_mult;
 	}
 	inline void calc_coef_dec(float timeparam)
 	{
-		coef_dec = calc_coef(timeparam);
+		coef_dec = calc_coef(timeparam) * coef_mult;
 		coef_dec_lin = coef_dec * 0.1f;
 		if (!adsrMode) {
 			// In ADSSR mode, compensate for the fact
@@ -81,12 +82,12 @@ private:
 	}
 	inline void calc_coef_sust(float timeparam)
 	{
-		coef_sust = calc_coef(timeparam);
+		coef_sust = calc_coef(timeparam) * coef_mult;
 		coef_sust_lin = coef_sust * 0.1f;
 	}
 	inline void calc_coef_rel(float timeparam)
 	{
-		coef_rel = calc_coef(timeparam);
+		coef_rel = calc_coef(timeparam) * coef_mult;
 		coef_rel_lin = coef_rel * 0.1f;
 	}
 	inline void calc_sustain_asymptote()
@@ -103,6 +104,7 @@ public:
 		Value = HValue = 0.0f;
 		attack = hold = decay = sustain = sustainTime = release = 0.0001f;
 		sustain_asymptote = sustain; // It is, in ADSR mode
+		coef_mult = 1.0f;
 		ua = uh = ud = us = ur = 0.0001f;
 		coef_atk = coef_dec = coef_sust = coef_rel = 0;
 		coef_atk_lin = coef_dec_lin = coef_sust_lin = coef_rel_lin = 0;
@@ -146,6 +148,15 @@ public:
 	void setLinear(bool lin)
 	{
 		linear = lin;
+	}
+	void setCoefMultiplier(float multiplier)
+	{
+		coef_mult = multiplier;
+		calc_coef_atk(attack);
+		calc_coef_hld(hold);
+		calc_coef_dec(decay);
+		calc_coef_sust(sustainTime);
+		calc_coef_rel(release);
 	}
 	inline void setAttack()
 	{

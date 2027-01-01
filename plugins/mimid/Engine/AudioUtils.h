@@ -85,13 +85,18 @@ inline void zeromem(void *memory, size_t numBytes) noexcept
 #include "FastExp.h"
 #endif
 
-inline static float getPitch(float index)
+inline static float exptwof(float index)
 {
 #ifdef __GNUC__
-   return 440 * fast_exp2f12(index);
+	return fast_exp2f12(index);
 #else
-   return 440 * expf(mult * index);
+	return expf(mult * index);
 #endif
+};
+
+inline static float getPitch(float index)
+{
+	return 440 * exptwof(index);
 };
 
 // Go from freq in Hz to note number

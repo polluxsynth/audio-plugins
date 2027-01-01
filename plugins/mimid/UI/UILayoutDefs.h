@@ -306,6 +306,10 @@ UILAYOUT_MODULE(2, PG_ENVPORTAMODES, HORIZ, 1, 3, "Portamento")
     UILAYOUT_PARAM(PORTASTART, "Start")
 UILAYOUT_MODULE_END
 
+UILAYOUT_MODULE(2, PG_KEYSCALE, HORIZ, 3, 3, "Key Scaling")
+    UILAYOUT_PARAM(LENV_KSCALE)
+    UILAYOUT_PARAM(FENV_KSCALE)
+UILAYOUT_MODULE_END
 // -- Clean up --------------------------------------------------------------
 
 #undef UILAYOUT_PAGE

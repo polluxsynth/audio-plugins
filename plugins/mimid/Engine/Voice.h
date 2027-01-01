@@ -136,6 +136,8 @@ public:
 	float Lfo2Spread;
 	float Lfo3Spread;
 
+	float lenvtscale, fenvtscale; // scale for envelope time scale, -2..+2
+
 	float FltSpread; // Random amount calculated at start
 	float FltSpreadAmt; // Calculated value depending on parameter
 
@@ -153,6 +155,8 @@ public:
 	int midiIndx;
 	float ptTarget; // Note value before portamento
 	float ptNote; // Note value after portamento
+
+	float octaveTune; // octave converted to semitones, for env scaling
 
 	bool Active; // = Gate, set on at Note On, off at Note Off
 	bool shouldProcess; // Lenv is not off, i.e. DSP should be run
@@ -698,6 +702,11 @@ public:
 			// voice.
 			prtst = ptNote = lastAllocatedVoice->ptNote;
 		}
+
+		// Base note for env time scale is middle C = midi note 60
+		float baseNote = midiIndx + octaveTune - 60;
+		env.setCoefMultiplier(exptwof(baseNote * lenvtscale));
+		fenv.setCoefMultiplier(exptwof(baseNote * fenvtscale));
 			
 		if (portaMode == 1) { // LCT
 			// Diff from where we are now to new note
