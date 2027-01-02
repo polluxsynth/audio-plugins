@@ -672,7 +672,10 @@ public:
 	}
 	void setLoudnessEnvelopeTimeScale(float param)
 	{
-		ForEachVoice(lenvtscale = param);
+		for (int i = 0; i < synth.MAX_VOICES; i++) {
+			synth.voices[i].lenvtscale = param;
+			synth.voices[i].env.setCoefMultiplier(exptwof(synth.voices[i].scaleBaseNote * param));
+		}
 	}
 	void setFilterEnvelopeAttack(float param)
 	{
@@ -702,7 +705,10 @@ public:
 	}
 	void setFilterEnvelopeTimeScale(float param)
 	{
-		ForEachVoice(fenvtscale = param);
+		for (int i = 0; i < synth.MAX_VOICES; i++) {
+			synth.voices[i].fenvtscale = param;
+			synth.voices[i].fenv.setCoefMultiplier(exptwof(synth.voices[i].scaleBaseNote * param));
+		}
 	}
 	void setEnvelopeSpread(float param)
 	{

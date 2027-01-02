@@ -153,6 +153,7 @@ public:
 	float oschpflpc;
 
 	int midiIndx;
+	int scaleBaseNote;
 	float ptTarget; // Note value before portamento
 	float ptNote; // Note value after portamento
 
@@ -704,9 +705,9 @@ public:
 		}
 
 		// Base note for env time scale is middle C = midi note 60
-		float baseNote = midiIndx + octaveTune - 60;
-		env.setCoefMultiplier(exptwof(baseNote * lenvtscale));
-		fenv.setCoefMultiplier(exptwof(baseNote * fenvtscale));
+		scaleBaseNote = midiIndx + octaveTune - 60;
+		env.setCoefMultiplier(exptwof(scaleBaseNote * lenvtscale));
+		fenv.setCoefMultiplier(exptwof(scaleBaseNote * fenvtscale));
 			
 		if (portaMode == 1) { // LCT
 			// Diff from where we are now to new note
