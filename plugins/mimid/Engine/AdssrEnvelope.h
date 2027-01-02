@@ -37,6 +37,8 @@ private:
 	float ua, uh, ud, us, ur; // saved parameter values (not for sustain)
 	float coef_atk, coef_dec, coef_sust, coef_rel;
 	float coef_atk_lin, coef_hld_lin, coef_dec_lin, coef_sust_lin, coef_rel_lin;
+	float coef_atk_unscaled, coef_dec_unscaled, coef_sust_unscaled, coef_rel_unscaled;
+	float coef_hld_lin_unscaled;
 	float dir; // decay curve direction (1 => down, -1 = up)
 	enum { INI, ATK, HLD, DEC, SUS, SUST, REL, OFF } state, post_dec_state;
 	float SampleRateKcInv;
@@ -53,10 +55,19 @@ private:
 		return SampleRateKcInv / timeparam;
 	}
 
+	inline void calc_coef_atk()
+	{
+		coef_atk = coef_atk_unscaled * coef_mult;
+		coef_atk_lin = coef_atk * 0.7f;
+	}
 	inline void calc_coef_atk(float timeparam)
 	{
-		coef_atk = calc_coef(timeparam) * coef_mult;
-		coef_atk_lin = coef_atk * 0.7f;
+		coef_atk_unscaled = calc_coef(timeparam);
+		calc_coef_atk();
+	}
+	inline void calc_coef_hld()
+	{
+		coef_hld_lin = coef_hld_lin_unscaled * coef_mult;
 	}
 	inline void calc_coef_hld(float timeparam)
 	{
@@ -64,11 +75,12 @@ private:
 		// progression, we don't distinguish between linear and
 		// exponential and do the simplest thing: handle the hold
 		// phase using a linear calculation.
-		coef_hld_lin = calc_coef(timeparam) * coef_mult;
+		coef_hld_lin_unscaled = calc_coef(timeparam);
+		calc_coef_hld();
 	}
-	inline void calc_coef_dec(float timeparam)
+	inline void calc_coef_dec()
 	{
-		coef_dec = calc_coef(timeparam) * coef_mult;
+		coef_dec = coef_dec_unscaled * coef_mult;
 		coef_dec_lin = coef_dec * 0.1f;
 		if (!adsrMode) {
 			// In ADSSR mode, compensate for the fact
@@ -80,15 +92,30 @@ private:
 			coef_dec /= 1.0f - sustain_asymptote;
 		}
 	}
+	inline void calc_coef_dec(float timeparam)
+	{
+		coef_dec_unscaled = calc_coef(timeparam);
+		calc_coef_dec();
+	}
+	inline void calc_coef_sust()
+	{
+		coef_sust = coef_sust_unscaled * coef_mult;
+		coef_sust_lin = coef_sust * 0.1f;
+	}
 	inline void calc_coef_sust(float timeparam)
 	{
-		coef_sust = calc_coef(timeparam) * coef_mult;
-		coef_sust_lin = coef_sust * 0.1f;
+		coef_sust_unscaled = calc_coef(timeparam);
+		calc_coef_sust();
+	}
+	inline void calc_coef_rel()
+	{
+		coef_rel = coef_rel_unscaled * coef_mult;
+		coef_rel_lin = coef_rel * 0.1f;
 	}
 	inline void calc_coef_rel(float timeparam)
 	{
-		coef_rel = calc_coef(timeparam) * coef_mult;
-		coef_rel_lin = coef_rel * 0.1f;
+		coef_rel_unscaled = calc_coef(timeparam);
+		calc_coef_rel();
 	}
 	inline void calc_sustain_asymptote()
 	{
@@ -123,6 +150,8 @@ public:
 	void setSampleRate(float sr)
 	{
 		SampleRateKcInv = 1.0 / (sr / 1000);
+		// We need the full version of the coef calculators to take
+		// the sample rate (SampleRateKcInv) into consideration.
 		calc_coef_atk(attack);
 		calc_coef_hld(hold);
 		calc_coef_dec(decay);
@@ -152,11 +181,11 @@ public:
 	void setCoefMultiplier(float multiplier)
 	{
 		coef_mult = multiplier;
-		calc_coef_atk(attack);
-		calc_coef_hld(hold);
-		calc_coef_dec(decay);
-		calc_coef_sust(sustainTime);
-		calc_coef_rel(release);
+		calc_coef_atk();
+		calc_coef_hld();
+		calc_coef_dec();
+		calc_coef_sust();
+		calc_coef_rel();
 	}
 	inline void setAttack()
 	{
