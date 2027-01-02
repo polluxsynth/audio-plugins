@@ -255,11 +255,15 @@ public:
 	void setSpread(float val)
 	{
 		spread = val;
-		setFrequency(frequency);
+		setFrequency();
 	}
 	void setFrequency(float val)
 	{
 		frequency = val;
+		setFrequency();
+	}
+	void setFrequency()
+	{
 		if (!clockSynced)
 			phaseInc = frequency * spread;
 	}
