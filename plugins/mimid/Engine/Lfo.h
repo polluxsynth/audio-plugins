@@ -33,6 +33,7 @@ private:
 	bool newCycle;
 	float lpstate;
 	float spread;
+	float scale;
 	SRandom rg;
 	float SampleRate;
 	float SampleRateInv;
@@ -107,6 +108,7 @@ public:
 		lpstate = 0;
 		phase = 0;
 		spread = 1;
+		scale = 1;
 		polarity_factor = 2.0;
 		polarity_offset = -1.0;
 		sh = 0;
@@ -257,6 +259,11 @@ public:
 		spread = val;
 		setFrequency();
 	}
+	void setScale(float val)
+	{
+		scale = val;
+		setFrequency();
+	}
 	void setFrequency(float val)
 	{
 		frequency = val;
@@ -265,7 +272,7 @@ public:
 	void setFrequency()
 	{
 		if (!clockSynced)
-			phaseInc = frequency * spread;
+			phaseInc = frequency * spread * scale;
 	}
 	void setRawFrequency(float param) // for clock synced rate changes
 	{

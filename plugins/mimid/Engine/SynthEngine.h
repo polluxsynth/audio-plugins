@@ -149,6 +149,13 @@ public:
 
 		ForEachVoice(lfo2.setPolarity(intval));
 	}
+	void setLfo2Scale(float val)
+	{
+		for (int i = 0; i < synth.MAX_VOICES; i++) {
+			synth.voices[i].lfo2scale = val;
+			synth.voices[i].lfo2.setScale(exptwof(synth.voices[i].scaleBaseNote * val));
+		}
+	}
 	void setKeyAsgnRsz(float val)
 	{
 		synth.voiceAlloc.rsz = roundToInt(val);
@@ -515,6 +522,13 @@ public:
 		int intval = roundToInt(val) & 3;
 
 		ForEachVoice(lfo3.setPolarity(intval));
+	}
+	void setLfo3Scale(float val)
+	{
+		for (int i = 0; i < synth.MAX_VOICES; i++) {
+			synth.voices[i].lfo3scale = val;
+			synth.voices[i].lfo3.setScale(exptwof(synth.voices[i].scaleBaseNote * val));
+		}
 	}
 	void setOscSpread(float param)
 	{

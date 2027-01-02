@@ -243,6 +243,8 @@
 	// Keyboard scaling of envelopes
 	PARAM(LENV_KSCALE, PG_KEYSCALE, SP_NONE, "LoudnEnv Scaling", "lenvkscale", -2, 2, 0, setLoudnessEnvelopeTimeScale)
 	PARAM(FENV_KSCALE, PG_KEYSCALE, SP_NONE, "FilterEnv Scaling", "fenvkscale", -2, 2, 0, setFilterEnvelopeTimeScale)
+	PARAM(LFO2_KSCALE, PG_KEYSCALE, SP_NONE, "Mod 2 Scaling", "lfo2kscale", -2, 2, 0, setLfo2Scale)
+	PARAM(LFO3_KSCALE, PG_KEYSCALE, SP_NONE, "Mod 3 Scaling", "lfo3kscale", -2, 2, 0, setLfo3Scale)
 
 	// Spread control
 	// #1 (freqs and levels)

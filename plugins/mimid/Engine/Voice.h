@@ -137,6 +137,7 @@ public:
 	float Lfo3Spread;
 
 	float lenvtscale, fenvtscale; // scale for envelope time scale, -2..+2
+	float lfo2scale, lfo3scale; // scale for LFO freq scale, -2..+2
 
 	float FltSpread; // Random amount calculated at start
 	float FltSpreadAmt; // Calculated value depending on parameter
@@ -708,6 +709,8 @@ public:
 		scaleBaseNote = midiIndx + octaveTune - 60;
 		env.setCoefMultiplier(exptwof(scaleBaseNote * lenvtscale));
 		fenv.setCoefMultiplier(exptwof(scaleBaseNote * fenvtscale));
+		lfo2.setScale(exptwof(scaleBaseNote * lfo2scale));
+		lfo3.setScale(exptwof(scaleBaseNote * lfo3scale));
 			
 		if (portaMode == 1) { // LCT
 			// Diff from where we are now to new note
