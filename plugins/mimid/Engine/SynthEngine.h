@@ -142,6 +142,13 @@ public:
 
 		ForEachVoice(lfo1.setPolarity(intval));
 	}
+	void setLfo1Scale(float val)
+	{
+		for (int i = 0; i < synth.MAX_VOICES; i++) {
+			synth.voices[i].lfo1scale = val;
+			synth.voices[i].lfo1.setScale(exptwof(synth.voices[i].scaleBaseNote * val));
+		}
+	}
 	void setLfo2Polarity(float val)
 	{
 		// Normal - Invert - Unipolar - Unipolar+Invert

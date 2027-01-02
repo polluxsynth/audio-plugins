@@ -64,7 +64,8 @@
 	PARAMGROUP(PG_LENV, "Loudness Env", "g602_loudn_env")
 	PARAMGROUP(PG_REL, "Env Release", "g603_release")
 	PARAMGROUP(PG_CSENS, "Controller Sens.", "g202_controller_sens")
-	PARAMGROUP(PG_KEYSCALE, "Keyboard Scaling", "g203_key_scale")
+	PARAMGROUP(PG_ENV_KSCALE, "Env Keyboard Scaling", "g203_env_key_scale")
+	PARAMGROUP(PG_LFO_KSCALE, "Mod Keyboard Scaling", "g204_lfo_key_scale")
 	PARAMGROUP(PG_SPREAD, "Spread", "g701_spread")
 	PARAMGROUP(PG_DSP, "DSP Control", "g703_dsp")
 	PARAMGROUP(PG_MISC, "Debugging", "g704_misc")
@@ -241,10 +242,13 @@
 	PARAM(VAMPENV, PG_CSENS, SP_NONE, "Amp Velocity", "vampfactor", 0, 10, 0, setAmpVelocityAmount)
 
 	// Keyboard scaling of envelopes
-	PARAM(LENV_KSCALE, PG_KEYSCALE, SP_NONE, "LoudnEnv Scaling", "lenvkscale", -2, 2, 0, setLoudnessEnvelopeTimeScale)
-	PARAM(FENV_KSCALE, PG_KEYSCALE, SP_NONE, "FilterEnv Scaling", "fenvkscale", -2, 2, 0, setFilterEnvelopeTimeScale)
-	PARAM(LFO2_KSCALE, PG_KEYSCALE, SP_NONE, "Mod 2 Scaling", "lfo2kscale", -2, 2, 0, setLfo2Scale)
-	PARAM(LFO3_KSCALE, PG_KEYSCALE, SP_NONE, "Mod 3 Scaling", "lfo3kscale", -2, 2, 0, setLfo3Scale)
+	PARAM(FENV_KSCALE, PG_ENV_KSCALE, SP_NONE, "FilterEnv Scale", "fenvkscale", -2, 2, 0, setFilterEnvelopeTimeScale)
+	PARAM(LENV_KSCALE, PG_ENV_KSCALE, SP_NONE, "LoudnEnv Scale", "lenvkscale", -2, 2, 0, setLoudnessEnvelopeTimeScale)
+
+	// Keyboard scaling of LFOs
+	PARAM(LFO1_KSCALE, PG_LFO_KSCALE, SP_NONE, "Mod 1 Scale", "lfo1kscale", -2, 2, 0, setLfo1Scale)
+	PARAM(LFO2_KSCALE, PG_LFO_KSCALE, SP_NONE, "Mod 2 Scale", "lfo2kscale", -2, 2, 0, setLfo2Scale)
+	PARAM(LFO3_KSCALE, PG_LFO_KSCALE, SP_NONE, "Mod 3 Scale", "lfo3kscale", -2, 2, 0, setLfo3Scale)
 
 	// Spread control
 	// #1 (freqs and levels)
