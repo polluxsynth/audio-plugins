@@ -147,25 +147,25 @@ public:
 	{
 		linear = lin;
 	}
-	void setAttack(float atk)
+	inline void setAttack(float atk)
 	{
 		ua = atk;
 		attack = atk * uf;
 		calc_coef_atk(attack);
 	}
-	void setHold(float hld)
+	inline void setHold(float hld)
 	{
 		uh = hld;
 		hold = hld * uf;
 		calc_coef_hld(hold);
 	}
-	void setDecay(float dec)
+	inline void setDecay(float dec)
 	{
 		ud = dec;
 		decay = dec * uf;
 		calc_coef_dec(decay);
 	}
-	void setSustain(float sus)
+	inline void setSustain(float sus)
 	{
 		sustain = sus;
 		calc_sustain_asymptote();
@@ -183,13 +183,13 @@ public:
 			}
 		}
 	}
-	void setSustainTime(float sust)
+	inline void setSustainTime(float sust)
 	{
 		us = sust;
 		sustainTime = sust * uf;
 		calc_coef_sust(sustainTime);
 	}
-	void setRelease(float rel)
+	inline void setRelease(float rel)
 	{
 		ur = rel;
 		release = rel * uf;
